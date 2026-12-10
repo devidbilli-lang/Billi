@@ -77,11 +77,12 @@ body{background:#f0f2f5;font-family:'Montserrat',sans-serif;color:#e2e8f0;}
 @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
 @keyframes nxPaginaArt{0%{opacity:0;transform:translateX(26px) scale(.985);}60%{opacity:1;}100%{opacity:1;transform:none;}}
 @keyframes nxGiroBarra{from{transform:scaleX(0);}to{transform:scaleX(1);}}
-.nx-barra{position:relative;isolation:isolate;}
+.nx-barra{position:relative;isolation:isolate;--nx-velo-col:color-mix(in srgb,var(--nx-barra,#94a3b8) var(--nx-velo-pct,8%),transparent);}
+html[data-tema="scuro"] .nx-barra{--nx-velo-col:color-mix(in srgb,var(--nx-barra,#94a3b8) var(--nx-velo-pct,13%),transparent);}
 .nx-barra::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--nx-barra,#94a3b8);z-index:2;pointer-events:none;}
-/* velo di sfondo col colore dell'efficienza: sotto il contenuto (i riquadri restano del loro colore) */
-.nx-barra::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--nx-barra,#94a3b8) var(--nx-velo-pct,8%),transparent);}
-html[data-tema="scuro"] .nx-barra::after{background:color-mix(in srgb,var(--nx-barra,#94a3b8) var(--nx-velo-pct,13%),transparent);}
+/* velo di sfondo col colore dell'efficienza: sulla card (sotto il contenuto) e sui riquadri interni */
+.nx-barra::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--nx-velo-col);}
+.nx-barra [data-nx-tessera]{background-image:linear-gradient(var(--nx-velo-col),var(--nx-velo-col))!important;}
 @media (prefers-reduced-motion: reduce){[data-nx-pagina]{animation:none!important;}[data-nx-giro-barra]{animation:none!important;transform:none!important;}}
 tr{animation:rowIn 0.25s ease both;}
 .tabQ td:not(:last-child){border-right:2px dashed #7c3aed44;}
